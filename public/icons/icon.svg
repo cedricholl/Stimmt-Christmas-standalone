@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges">
+  <rect width="24" height="24" fill="#10261c"/>
+  <!-- An elf hat in pixels: green felt, a red band, a gold bell. -->
+  <path fill="#d4a531" d="M16 4h3v3h-3z"/>
+  <path fill="#1d6b3a" d="M13 7h3v2h-3zM11 9h5v2h-5zM9 11h7v2H9zM7 13h9v2H7z"/>
+  <path fill="#2f8a4f" d="M15 7h1v6h-1z"/>
+  <path fill="#c0182a" d="M5 15h14v3H5z"/>
+  <path fill="#f4ecd8" d="M3 3h1v1H3zM20 10h1v1h-1zM5 8h1v1H5zM19 20h1v1h-1zM4 20h1v1H4z"/>
+</svg>

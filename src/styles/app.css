@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+
+@theme {
+    /* Headings and buttons in Press Start 2P, text in VT323. */
+    --font-pixel: 'Press Start 2P', ui-monospace, monospace;
+    --font-terminal: 'VT323', ui-monospace, monospace;
+
+    /* The pixel palette. It does not follow light or dark mode. */
+    --color-xmas-night: #10261c;
+    --color-xmas-deep: #0b1d15;
+    --color-xmas-ink: #05120c;
+    --color-xmas-pine: #183626;
+    --color-xmas-holly: #3f8f5a;
+    --color-xmas-berry: #c8392e;
+    --color-xmas-gold: #e7b744;
+    --color-xmas-snow: #f4ecd8;
+    --color-xmas-cream: #fffaf0;
+    --color-xmas-cocoa: #1b1410;
+    --color-xmas-mint: #cfe3d4;
+    --color-xmas-bark: #5c5040;
+    --color-xmas-dust: #6b5e4a;
+    --color-xmas-stone: #8f877a;
+
+    --shadow-pixel-sm: 3px 3px 0 var(--color-xmas-ink);
+    --shadow-pixel-lg: 8px 8px 0 var(--color-xmas-ink);
+    --text-shadow-pixel-lg: 4px 4px 0 var(--color-xmas-berry);
+
+    /* On, off, on: a pixel cursor or a bulb, never fading in between. */
+    --animate-blink: blink 1s steps(1, end) infinite;
+    --animate-twinkle: twinkle 2.4s steps(1, end) infinite;
+    /* A loading bar's blocks, lighting up one after the other. */
+    --animate-march: march 1.2s steps(1, end) infinite;
+
+    @keyframes blink {
+        50% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes twinkle {
+        0%,
+        100% {
+            filter: none;
+            opacity: 1;
+        }
+
+        50% {
+            filter: brightness(0.45);
+            opacity: 0.8;
+        }
+    }
+
+    @keyframes march {
+        0%,
+        100% {
+            background-color: var(--color-xmas-gold);
+        }
+
+        50% {
+            background-color: var(--color-xmas-pine);
+        }
+    }
+}
+
+/* The CRT lines behind the screen, faint enough not to cut into text. */
+@utility bg-scanlines {
+    background: repeating-linear-gradient(
+        0deg,
+        rgb(0 0 0 / 0.06) 0 1px,
+        transparent 1px 3px
+    );
+}
+
+@layer base {
+    html,
+    body {
+        @apply m-0 h-full overflow-hidden bg-xmas-night;
+        /* A game, not a page: no pull-to-refresh or bounce at the edges. */
+        overscroll-behavior: none;
+        /* On a touch screen: no grey flash on a tap, and no zooming in on
+           a quick second one. */
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+
+    #root {
+        @apply h-full;
+    }
+}
