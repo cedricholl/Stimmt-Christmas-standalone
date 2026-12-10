@@ -9,6 +9,8 @@ export type MenuItem = {
     label: string;
     /** Shown at the right: a count, a best time, on or off; cut short if it's long. */
     detail?: string;
+    /** Crossed out: there, but not ready yet. Still chosen, to say so. */
+    isStruck?: boolean;
     onSelect: () => void;
 };
 
@@ -67,7 +69,7 @@ export function Menu({ items, label, focusKey }: MenuProps) {
     return (
         <nav aria-label={label} onKeyDown={move}>
             <ul className="m-0 flex list-none flex-col p-0">
-                {items.map(({ key, label: itemLabel, detail, onSelect }) => (
+                {items.map(({ key, label: itemLabel, detail, isStruck, onSelect }) => (
                     <li key={key}>
                         <button
                             type="button"
@@ -90,9 +92,22 @@ export function Menu({ items, label, focusKey }: MenuProps) {
                                 aria-hidden="true"
                                 className="size-[1em] flex-none fill-current opacity-0 group-focus:opacity-100 motion-safe:group-focus:animate-blink"
                             />
-                            <span className="flex-1 whitespace-nowrap">{itemLabel}</span>
+                            <span
+                                className={cn(
+                                    'flex-1 whitespace-nowrap',
+                                    isStruck &&
+                                        'line-through decoration-2 opacity-60 group-focus:opacity-100',
+                                )}
+                            >
+                                {itemLabel}
+                            </span>
                             {detail && (
-                                <span className="min-w-0 truncate font-terminal text-[clamp(18px,2.2vw,24px)] leading-none text-xmas-mint group-focus:text-xmas-gold">
+                                <span
+                                    className={cn(
+                                        'min-w-0 truncate font-terminal text-[clamp(18px,2.2vw,24px)] leading-none text-xmas-mint group-focus:text-xmas-gold',
+                                        isStruck && 'opacity-60 group-focus:opacity-100',
+                                    )}
+                                >
                                     {detail}
                                 </span>
                             )}

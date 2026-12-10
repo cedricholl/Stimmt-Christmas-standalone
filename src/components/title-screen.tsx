@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUp, CornerDownLeft } from 'lucide-react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { Menu, MenuBox } from '@/components/game-menu';
+import { Menu, MenuBox, MenuPanel } from '@/components/game-menu';
 import type { MenuItem, MenuPage as Page } from '@/components/game-menu';
 import { MenuPage } from '@/components/menu-page';
 import { PlayerForm } from '@/components/player-form';
@@ -86,6 +86,8 @@ function MainMenu({
     const [page, setPage] = useState<Page | null>(null);
     /** Entering the name of someone else, who's going to play now. */
     const [isNewPlayer, setIsNewPlayer] = useState(false);
+    /** The note that the hunt in your own room isn't ready yet. */
+    const [isArNoticeOpen, setIsArNoticeOpen] = useState(false);
     /** The item to focus when the menu comes back: the page you were on. */
     const [focusKey, setFocusKey] = useState<string | undefined>(undefined);
     const { done, total } = objectivesDone(progress);
@@ -114,12 +116,35 @@ function MainMenu({
         { key: 'play', label: 'SPELEN', onSelect: onPlay },
     ];
 
+    if (isArNoticeOpen) {
+        return (
+            <MenuPanel
+                title="IN ONTWIKKELING"
+                onBack={() => {
+                    setFocusKey('ar');
+                    setIsArNoticeOpen(false);
+                }}
+            >
+                <p className="m-0 font-terminal text-xl leading-tight">
+                    Elfenmutsen zoeken in je eigen kamer is nog in
+                    ontwikkeling. Binnenkort kun je het hier spelen!
+                </p>
+            </MenuPanel>
+        );
+    }
+
     if (arMode) {
         items.push({
             key: 'ar',
             label: 'IN JE KAMER',
             detail: arBestMs === null ? 'AR' : duration(arBestMs),
-            onSelect: () => onPlayAr(arMode),
+            // In development for now: the item says so instead of starting.
+            // Back to `onSelect: () => onPlayAr(arMode)` once it's ready.
+            isStruck: true,
+            onSelect: () => {
+                setFocusKey('ar');
+                setIsArNoticeOpen(true);
+            },
         });
     }
 
